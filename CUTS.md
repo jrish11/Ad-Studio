@@ -4,6 +4,9 @@ Every row links to an audio-only mix of the cut, including any speech and effect
 
 Cut | Canvas | Time | Mix
 ---|---|---|---
+Stuart-Overload | 1920×1080 | 19.25 | [MP3](mixes/Stuart-Overload.mp3)
+Stuart-After-Hours | 1920×1080 | 23.60 | [MP3](mixes/Stuart-After-Hours.mp3)
+Stuart-Double-Booked | 1920×1080 | 24.17 | [MP3](mixes/Stuart-Double-Booked.mp3)
 After-Hours | 1920×1080 | 23.60 | [MP3](mixes/After-Hours.mp3)
 AP-Chemistry | 1920×1080 | 24.92 | [MP3](mixes/AP-Chemistry.mp3)
 AP-Physics | 1920×1080 | 24.92 | [MP3](mixes/AP-Physics.mp3)

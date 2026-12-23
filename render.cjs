@@ -110,7 +110,7 @@ async function exportMovie(origin, input, customTrack) {
 module.exports = { exportMovie }
 async function run() {
   const { projects } = await import('./studio/catalog.mjs')
-  const [action, name = 'Legacy', track] = process.argv.slice(2)
+  const [action, name = 'Stuart-Overload', track] = process.argv.slice(2)
   if (!action || action === 'list') {
     console.log(Object.keys(projects).join('\n'))
     return

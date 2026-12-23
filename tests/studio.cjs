@@ -45,6 +45,8 @@ test('preview, editing, portrait layout and safe export endpoint', async (t) => 
     }
   }
   await shot('desktop')
+  await p.click('[data-name=After-Hours]')
+  await p.waitForSelector('#play:enabled')
   assert.equal(await p.locator('#strip button').count(), 8)
   await p.locator('#fields input').first().fill('Finals week.')
   await p.locator('#jr').uncheck()

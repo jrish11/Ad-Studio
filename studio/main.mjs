@@ -139,7 +139,7 @@ async function open(name, keep = false) {
   $('sound').value = draft.sound
   music()
   $('jr').checked = draft.jr
-  $('brand').hidden = name !== 'After-Hours'
+  $('brand').hidden = !config.credit
   $('fields').replaceChildren(
     ...fields(name).map(([key, base, time], i) => {
       const l = document.createElement('label'),
@@ -276,4 +276,4 @@ $('file').onchange = async () => {
     $('file').value = ''
   }
 }
-await open('After-Hours')
+await open('Stuart-Overload')

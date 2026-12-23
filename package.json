@@ -1,7 +1,7 @@
 {
-  "name": "theto-ad-studio",
+  "name": "ad-studio",
   "private": true,
-  "version": "2.0.0",
+  "version": "3.0.0",
   "dependencies": {
     "playwright": "1.62.1"
   },

@@ -13,8 +13,55 @@ const lesson = (script, subject) => ({
 })
 const draw = (script) => ({ script, poster: 13.8, scenes: [...study, [15.28, 'Logo']] })
 export const projects = {
+  'Stuart-Overload': {
+    script: 'stuart',
+    poster: 3.22,
+    credit: 17.45,
+    scenes: [
+      [0, 'Pileup'],
+      [5.57, 'Reveal'],
+      [6.76, 'Dispatch'],
+      [8.83, 'Calls'],
+      [10.96, 'Billing'],
+      [13.08, 'Approve'],
+      [15.15, 'Logo'],
+      [17.45, 'Credit'],
+    ],
+  },
+  'Stuart-After-Hours': {
+    script: 'stuart',
+    poster: 2.58,
+    credit: 21.8,
+    scenes: [
+      [0, 'Ring'],
+      [4.44, 'Answer'],
+      [6.46, 'Schedule'],
+      [8.99, 'Confirm'],
+      [12.52, 'Slack'],
+      [16.39, 'Morning'],
+      [19.12, 'Logo'],
+      [21.8, 'Credit'],
+    ],
+  },
+  'Stuart-Double-Booked': {
+    script: 'dispatch',
+    poster: 2.1,
+    scenes: [
+      [0, 'Conflict'],
+      [2.684, 'Hook'],
+      [4.026, 'Meet'],
+      [6.71, 'Slack'],
+      [9.394, 'Plan'],
+      [13.42, 'Approve'],
+      [16.104, 'Rental'],
+      [18.788, 'Roles'],
+      [21.472, 'Logo'],
+    ],
+  },
+
   'After-Hours': {
     script: 'midnight',
+    credit: 21.8,
     poster: 2.22,
     scenes: [
       [0, 'Night ride'],
@@ -46,6 +93,24 @@ export const projects = {
   'AP-Statistics': lesson('ap', 2),
 }
 export function fields(name) {
+  if (name === 'Stuart-Overload')
+    return [
+      ['Headline', 'You run the business.', 1.26],
+      ['Question', 'Or does it run you?', 1.26],
+      ['Tagline', 'AI operations for home services', 16.47],
+    ]
+  if (name === 'Stuart-After-Hours')
+    return [
+      ['Headline', 'Your crew', 2.56],
+      ['Second line', 'is off.', 2.56],
+      ['Tagline', 'AI operations for home services', 20.6],
+    ]
+  if (name === 'Stuart-Double-Booked')
+    return [
+      ['Headline', 'Two jobs.', 1.85],
+      ['Second line', 'One lift.', 1.85],
+      ['Problem', 'Double-booked.', 3.46],
+    ]
   if (name === 'After-Hours')
     return [
       ['Headline', 'Test tomorrow.', 2.22],
@@ -70,15 +135,19 @@ export function options(cuts, { name, copy = [], jr = true, sound = name }) {
     (sound !== 'silent' && !Object.hasOwn(cuts, sound))
   )
     throw Error('Invalid settings')
-  const text = fields(name).map(([, value], i) => {
+  const text = fields(name).map(([, value, , limit], i) => {
     const str = copy[i] ?? value
-    if (typeof str !== 'string' || str.length > value.length + 3 || /[\x00-\x1f]/.test(str))
+    if (
+      typeof str !== 'string' ||
+      str.length > (limit ?? value.length + 3) ||
+      /[\x00-\x1f]/.test(str)
+    )
       throw Error('Check copy length')
     return str
   })
   const [duration, width, height] = cuts[name],
     project = projects[name]
-  const trim = name === 'After-Hours' && !jr
+  const trim = project.credit && !jr
   return {
     ...project,
     name,
@@ -88,7 +157,7 @@ export function options(cuts, { name, copy = [], jr = true, sound = name }) {
     copy: text,
     sound,
     track: sound === 'silent' ? 'audio/' + name + '.mp3' : 'mixes/' + sound + '.mp3',
-    frames: Math.round(60 * (trim ? 21.8 : duration)),
+    frames: Math.round(60 * (trim ? project.credit : duration)),
     scenes: trim ? project.scenes.slice(0, -1) : project.scenes,
   }
 }

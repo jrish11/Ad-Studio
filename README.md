@@ -1,67 +1,77 @@
-# Theto Ad Studio
+# Ad Studio
 
-Make a 60 fps Theto ad from a working edit. Jump straight to the hook, rewrite it, audition a soundtrack and export a new cut. The editor runs on your computer.
+**Give your AI a website. Get back a finished commercial.**
 
-![Theto Ad Studio showing After Hours and its editable timeline](previews/studio.jpg)
+Ad Studio is a production guide and creative library for AI agents. It shows them how to research a business, find a story, gather footage, create original motion graphics, and render a video. Use it for a product, a local service, an app, a venue, or an event.
 
-## First run
+## Copy this into your AI
 
-Use Node.js 22, npm and a Chromium-based browser. MP4 export requires FFmpeg with libx264 and AAC. On macOS with Homebrew, use `brew install ffmpeg`. No API keys are needed.
+Replace the first line with your website. If you have a target audience, a promotion, or a favorite song, add it. A website is enough to start.
+
+```text
+My business: [YOUR WEBSITE]
+
+Make a finished video ad for my business. Use https://github.com/jrish11/Ad-Studio
+and read AGENTS.md first. Take charge of the entire production.
+
+Study my website, watch my demos, and figure out what my customers care about.
+Gather usable footage, product images, logos, colors, and typography yourself.
+Find one specific thing worth showing. Invent three opening shots, choose the
+strongest, and build the story around it.
+
+Study the Stuart ads for timing and visual storytelling. Give my business
+its own look. Create the missing visuals, animate the product or service in
+action, and cut to music I can use. Make the first second work on mute.
+Show a believable result and finish with one clear next step.
+
+Default to a 15–25 second vertical social ad unless I specify otherwise.
+Watch the export, fix the weakest shot, and check it at phone size.
+Deliver the actual MP4, cover image, editable source, and music and asset
+credits. Keep it private for my review. A script alone is not the deliverable.
+```
+
+Use an agent with web access, a working folder, and video rendering tools. If it cannot open GitHub, [download the repository](https://github.com/jrish11/Ad-Studio/archive/refs/heads/main.zip) and attach it. The repository itself does not run an AI service.
+
+## Three stories for one business
+
+These silent previews show how the same company can sell three different ideas. Each film has its own soundtrack and editable animation source.
+
+| Overload · 19s | After Hours · 24s | Double Booked · 24s |
+|:---|:---|:---|
+| ![Missed calls and invoices crowd the screen](previews/Stuart-Overload.webp) | ![A late call becomes a morning booking](previews/Stuart-After-Hours.webp) | ![Two crews compete for one lift](previews/Stuart-Double-Booked.webp) |
+| **Make the pressure visible.** Let notifications pile up until the viewer wants relief. | **Follow one customer.** A phone rings at 9:42 PM. By morning, the job is booked. | **Show the decision.** Move one appointment and avoid a second lift rental. |
+| [Audio](mixes/Stuart-Overload.mp3) · [Source](templates/stuart.js) | [Audio](mixes/Stuart-After-Hours.mp3) · [Source](templates/stuart.js) | [Audio](mixes/Stuart-Double-Booked.mp3) · [Source](templates/dispatch.js) |
+
+## Give the AI a useful reference
+
+- **For a physical product**, show it being used. Borrow the close-up and reveal from [After Hours](templates/stuart.js).
+- **For a service**, follow one request through to the result. See [Double Booked](templates/dispatch.js).
+- **For an app**, capture a real interaction. Use [Overload](templates/stuart.js) to study how to pace a screen full of information.
+- **For a difficult idea**, make it concrete. In [Theto’s roller coaster film](templates/midnight.js), the ride freezes, becomes a physics diagram, then runs again.
+
+[Production instructions](AGENTS.md) · [Director’s notebook](skills/ad-studio/references/direction.md) · [51 audio mixes](CUTS.md) · [Agent skill](skills/ad-studio/SKILL.md)
+
+<details>
+<summary><strong>Optional · Watch, edit, or render the eleven example films locally</strong></summary>
+
+Install Node.js 22 and FFmpeg with libx264 and AAC. Run these commands in a terminal.
 
 ```sh
-git clone https://github.com/jrish11/Theto-Ad-Studio.git
-cd Theto-Ad-Studio
+git clone https://github.com/jrish11/Ad-Studio.git
+cd Ad-Studio
 npm ci
 npx playwright install chromium
 npm start
 ```
 
-Open [the local studio](http://127.0.0.1:4173). Leave the terminal running while exporting. If the port is busy, use `PORT=4180 npm start` and open the printed address. Preview and still capture work without FFmpeg.
+Open [Ad Studio](http://127.0.0.1:4173). Click a scene to inspect it, press Space to play, or use the arrow keys to step one frame. **Export MP4** writes a new file under `output/`.
 
-### Make your first cut
+![Local example viewer](previews/studio.jpg)
 
-1. Select **Open JSON** and choose [examples/Finals.json](examples/Finals.json) for a physics spot or [examples/Quiz.json](examples/Quiz.json) for a 14-second algebra edit.
-2. Click a text field to see where it appears. Keep lines short. Click any scene thumbnail to inspect it. Use the arrow keys outside the fields to step by one frame.
-3. Choose a mix or a silent guide. Mute only affects playback. A different soundtrack keeps the existing visual timing. Check the duration hint and listen for speech.
-4. Use **Save JSON** before closing the tab. This saves the template, copy, mix and signature setting. Another creator needs the same repo version to reopen your file.
-5. **Export MP4** renders the entire edit into a unique file in `output/`. You can also save the displayed frame as a PNG. Review the result before sharing.
+For a command-line export, run `npm run export -- Stuart-Overload`. Use `node render.cjs list` for all project names. Run `npm test` and `npm run proof` to test the player and sample each scene. See [developer notes](studio/DEVELOPMENT.md) for implementation details.
 
-## Pick a template
+</details>
 
-| Template | Length | Best starting point | Source |
-|---|---:|---|---|
-| After-Hours | 23.60s | A night ride becomes an AP Physics problem and then a daytime replay. Disable JR for a 21.8s version without corner marks or credit. | [Night ride](templates/midnight.js) · [JR](templates/signature.js) |
-| Legacy | 14s | Fast cuts from notes to an algebra quiz | [Beat sequence](templates/legacy.js) |
-| Draws-With-You | 17.48s | The tutor draws a triangle and solves for the hypotenuse | [Landscape](templates/bounce.js) |
-| Draws-With-You-Vertical | 17.48s | Portrait composition for short-form video | [Portrait](templates/drawsV.js) |
-| Calculus-BC | 24.92s | Power series and endpoint tests | [Calculus](templates/bc.js) |
-| AP-Physics | 24.92s | Loop mechanics | [Physics](templates/ap.js) |
-| AP-Chemistry | 24.92s | Buffer reaction | [Chemistry](templates/ap.js) |
-| AP-Statistics | 24.92s | Conditional probability | [Statistics](templates/ap.js) |
+## Before publishing
 
-These are the eight editable pictures. [The 48-cut library](CUTS.md) also includes audio-only references. Edit the animation source to change the underlying lesson, layout or scene timing. Preview text can vary across operating systems because some legacy templates use system fonts.
-
-## Give an AI editor a brief
-
-> Read skills/theto-ads/SKILL.md and its director’s guide. Make a new [subject] ad for [platform]. Give me three first frames and pick the best one. Build that cut using a single verified teaching example. Use a silent guide unless I name a cleared mix. Show the moment the idea clicks. Check the math, review transitions at phone size, then deliver a private MP4, project JSON and any changed source files.
-
-Give the editor access to a checkout. A private link alone may be inaccessible. See [the director’s notes](skills/theto-ads/references/direction.md) for scene timings and creative references.
-
-## Command line
-
-```sh
-node render.cjs list
-npm run export -- Legacy
-npm run export -- examples/Finals.json
-./export.sh AP-Physics "/path/to/cleared music.mp3"
-npm test
-npm run proof
-```
-
-Use `FFMPEG=/absolute/path/to/ffmpeg npm start` to select a binary. Proof samples all projects at half-second intervals and writes scene JPEGs to `output/proofs/`. Set `STUDIO_EXPORT_TEST=1 npm test` to render an MP4 through the editor’s export endpoint. [Developer guide](studio/DEVELOPMENT.md)
-
-## Audio, footage and permission
-
-- [mixes/](mixes/) contains audio-only edits, including dialogue and effects where present. [audio/](audio/) holds matching silent guides plus the separate Legacy and Windburn originals. The editor uses the mixes or silence. Supply a separate track through the CLI.
-- These are private creative references. Check rights to music, voices, logos and likenesses before distribution or paid placement. Use the JR credit only for work Joel Rishty made. Space Grotesk is bundled under the [SIL Open Font License](assets/fonts/OFL.txt).
-- The boards are staged demonstrations. For live product claims, record the current app using synthetic notes and a clean account. Keep student materials and credentials out of the repository.
+These examples include staged demonstrations. Verify claims against the actual business. Use only authorized assets and keep private customer information out of the project. Access to this library does not grant commercial rights to third-party songs, recordings, voices, or trademarks. The JR credit identifies Joel Rishty’s work. Space Grotesk is included under the [SIL Open Font License](assets/fonts/OFL.txt).

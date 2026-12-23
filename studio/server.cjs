@@ -8,6 +8,7 @@ const types = {
   mjs: 'text/javascript',
   css: 'text/css',
   json: 'application/json',
+  webp:'image/webp',
   png: 'image/png',
   jpg: 'image/jpeg',
   svg: 'image/svg+xml',
@@ -44,7 +45,7 @@ function start(port = 0, interactive = false) {
           if (req.headers.origin !== origin || req.headers['content-type'] !== 'application/json')
             return res.writeHead(403).end()
           if (busy) return res.writeHead(409).end('Another movie is rendering.')
-          let body = ''
+          let body = '';req.setEncoding('utf8')
           for await (const chunk of req) {
             body += chunk
             if (body.length > 4096) return res.writeHead(413).end()
@@ -91,5 +92,5 @@ function start(port = 0, interactive = false) {
 module.exports = { start }
 if (require.main === module)
   start(Number(process.env.PORT || 4173), true).then(({ origin }) =>
-    console.log('Theto Ad Studio  ' + origin),
+    console.log('Ad Studio  ' + origin),
   )

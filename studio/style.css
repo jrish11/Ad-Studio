@@ -42,8 +42,8 @@ header {
   background: var(--panel);
 }
 strong {
-  font: bold 25px Georgia;
-  letter-spacing: -1.6px;
+  font: bold 23px Space;
+  letter-spacing: -1px;
 }
 header > span {
   border-left: 1px solid var(--line);

@@ -20,6 +20,18 @@ export async function player(input) {
   const vertical = config.width < config.height
   const { create } = await import('/templates/' + config.script + '.js')
   const files = { app: 'theto-mark.svg', photo: 'panorama.jpg' }
+  if (config.script === 'stuart')
+    Object.assign(files, {
+      app: 'stuart/logo.svg',
+      photo: 'stuart/jobber.webp',
+      grain: 'grain.png',
+    })
+  if (config.script === 'dispatch')
+    Object.assign(files, {
+      app: 'stuart/logo.svg',
+      photo: 'stuart/slack0.jpg',
+      grain: 'stuart/slack3.jpg',
+    })
   if (config.script === 'midnight') Object.assign(files, { grain: 'grain.png', hyp: '0.png' })
   if (config.script === 'ap') files.hyp = config.subject + '.png'
   if (config.script === 'bc') files.hyp = 'bc.png'

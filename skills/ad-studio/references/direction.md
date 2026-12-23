@@ -1,6 +1,10 @@
 # The director’s notebook
 
-## The visual system
+## Start with the business
+
+Find its real logo, typography, materials, colors, product behavior and customer language. Use a moment from a real workflow or a product demonstration as the visual anchor. A restaurant might open on a knife breaking a crust. A contractor might open on two trucks assigned the same tool. A software company might open on the task its customers repeat each morning. The cut should still make sense with the logo covered.
+
+## Example palette for the Theto films only
 
 Use the supplied mark and panorama. Crop proportionally. Pull ink #163754, sky #5AB3ED, mist #DCEFFC and paper #F6FCFF from the templates. Reserve the darkest value for the active step. Keep the board still while a student is reading it. Make the drawing hand accelerate between strokes and slow at corners. Reveal labels after their anchor appears.
 
