@@ -1,0 +1,1 @@
+{"name":"theto-ad-studio","private":true,"version":"1.0.0","dependencies":{"playwright":"1.62.1"},"scripts":{"proof":"node render.cjs proof"}}

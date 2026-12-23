@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+<title>Theto · Open sky</title>
+<defs><linearGradient id="sky" x2=".2" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#deedfb"/><stop offset="1" stop-color="#99bdda"/></linearGradient></defs>
+<rect x="2" y="2" width="60" height="60" rx="18" fill="url(#sky)"/>
+<path d="M10 31c1 7 6 11 12 11h20c7 0 12-5 12-11s-5-11-11-11h-2a10 10 0 0 0-19 2c-6-1-12 3-12 9Z" fill="#f8fcff"/>
+<path d="M16 33c7 0 11 2 16 6 5-4 9-6 16-6v12c-7 0-12 2-16 6-4-4-9-6-16-6Z" fill="#f8fcff" stroke="#244b71" stroke-width="2.8" stroke-linejoin="round"/>
+<path d="M32 40v10" stroke="#244b71" stroke-width="2.8" stroke-linecap="round"/>
+</svg>
