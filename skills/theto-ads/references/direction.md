@@ -24,3 +24,9 @@ On a phone, recompose the board above the reply. Keep key words out of the botto
 ## Review like an editor
 
 Watch once at quarter size. Can someone repeat the question and answer? Step through each transition at −3, 0 and +3 frames. Check eye position, screen edges, gaps and highlights. Listen on a phone speaker for masked consonants. Reject any shot that could be swapped with an unrelated product without changing the story. Keep one call to action and verify its destination.
+
+## Two ways to structure a new story
+
+**After Hours — show the same object twice.** In the first three seconds freeze a coaster upside down just before a physics test. At 3.13s bring the geometry into the review sheet. At 5.25s ask why twice the radius is insufficient. At 7.42s draw the force at the top. At 12.52s turn the speed requirement into an energy equation. Replay the loop in daylight at 16.37s and resolve to Theto at 19.1s. The optional 1.8s JR credit follows the product. Keep sound effects tied to what the viewer sees. For a new subject, try a pendulum swing, an equilibrium shift or a probability tree, and verify its assumptions.
+
+**Overload — let the viewer feel the problem.** Borrow the buildup of a frantic desktop. One notification appears, the next pushes it aside, and several more converge in less than a second. Use a hard audio break to collapse the clutter into a single action. In a study ad, try a syllabus, a review sheet and three open tabs folding into one upload. Keep the final explanation stationary long enough to understand. This is a direction for an original cut, not a bundled template.

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Theto Ad Studio</title>
+  <link rel="icon" href="/assets/theto-mark.svg" />
+  <link rel="stylesheet" href="/studio/style.css" />
+  <body>
+    <header>
+      <img src="/assets/theto-mark.svg" alt="" width="36" /><strong>Theto</strong
+      ><span>Ad Studio</span>
+      <div class="space"></div>
+      <a id="result" hidden>Download film</a
+      ><button id="export" class="primary" disabled>
+        Export MP4 <span aria-hidden="true">↗</span>
+      </button>
+    </header>
+    <main>
+      <nav>
+        <h2>Templates</h2>
+        <div id="library"></div>
+      </nav>
+      <section>
+        <div class="line">
+          <h1 id="title">Loading…</h1>
+          <div class="space"></div>
+          <small id="meta"></small>
+        </div>
+        <div id="screen"></div>
+        <div class="transport">
+          <button id="play" aria-label="Play" disabled>▶</button>
+          <output id="clock">00:00</output
+          ><input
+            id="seek"
+            type="range"
+            aria-label="Playhead"
+            min="0"
+            max="1"
+            value="0"
+            step="1"
+          /><output id="duration"></output>
+          <button id="mute">Mute</button>
+        </div>
+        <div id="strip" aria-label="Jump to scene"></div>
+        <div class="line">
+          <small id="hint">Space to play · ← → to step one frame</small>
+          <div class="space"></div>
+          <button id="still">Save frame ↓</button>
+        </div>
+        <p id="status" role="status"></p>
+      </section>
+      <aside>
+        <div class="line">
+          <h2>Edit copy</h2>
+          <div class="space"></div>
+          <button id="reset">Reset</button>
+        </div>
+        <div id="fields"></div>
+        <hr />
+        <h2>Soundtrack</h2>
+        <select id="sound" aria-label="Soundtrack"></select>
+        <p id="soundNote"></p>
+        <div id="brand">
+          <hr />
+          <label><input type="checkbox" id="jr" checked /> JR signature</label>
+          <p>Includes two corner marks and the animated Joel Rishty credit.</p>
+        </div>
+        <hr />
+        <h2>Project file</h2>
+        <div class="line">
+          <button id="save">Save JSON</button>
+          <div class="space"></div>
+          <button id="load">Open JSON</button><input type="file" accept=".json" id="file" hidden />
+        </div>
+        <p>Save your edits before closing this tab.</p>
+      </aside>
+    </main>
+    <script type="module" src="/studio/main.mjs"></script>
+  </body>
+</html>

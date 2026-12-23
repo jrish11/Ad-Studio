@@ -4,6 +4,7 @@ Every row links to an audio-only mix of the cut, including any speech and effect
 
 Cut | Canvas | Time | Mix
 ---|---|---|---
+After-Hours | 1920×1080 | 23.60 | [MP3](mixes/After-Hours.mp3)
 AP-Chemistry | 1920×1080 | 24.92 | [MP3](mixes/AP-Chemistry.mp3)
 AP-Physics | 1920×1080 | 24.92 | [MP3](mixes/AP-Physics.mp3)
 AP-Statistics | 1920×1080 | 24.92 | [MP3](mixes/AP-Statistics.mp3)

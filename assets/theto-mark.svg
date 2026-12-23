@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="720" height="720">
 <title>Theto · Open sky</title>
 <defs><linearGradient id="sky" x2=".2" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#deedfb"/><stop offset="1" stop-color="#99bdda"/></linearGradient></defs>
 <rect x="2" y="2" width="60" height="60" rx="18" fill="url(#sky)"/>

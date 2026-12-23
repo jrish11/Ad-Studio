@@ -1,0 +1,6 @@
+{
+  "name": "Legacy",
+  "copy": ["Quiz", "tomorrow?", "Try Theto"],
+  "jr": true,
+  "sound": "Legacy"
+}

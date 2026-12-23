@@ -1,47 +1,67 @@
 # Theto Ad Studio
 
-**Make an ad that belongs beside the best Theto has ever made.**
+Make a 60 fps Theto ad from a working edit. Jump straight to the hook, rewrite it, audition a soundtrack and export a new cut. The editor runs on your computer.
 
-Start with a question a student would actually ask. Spend the rest of the ad showing the moment the answer makes sense.
+![Theto Ad Studio showing After Hours and its editable timeline](previews/studio.jpg)
 
-![Legacy preview](previews/Legacy.jpg)
+## First run
 
-## Paste this into Claude or Codex
-
-> Read skills/theto-ads/SKILL.md, its director’s guide, and CUTS.md. Make a fresh Theto ad about [subject] for [platform]. Pitch three opening frames, choose the strongest, then build the ad. Use a mix I’ve cleared or the matching silent track. Show one real teaching moment. Render a draft, inspect the cuts and math, fix the weakest shot, and send me the export with its audio and footage sources. Keep it private for review.
-
-Give the assistant access to this checkout. A private URL alone may be inaccessible.
-
-## Pick a starting point
-
-| Editable cut | Where to edit | What to change first |
-|---|---|---|
-| Legacy | templates/legacy.js | Replace the opening words and the problem inside draw(). Update the quiz too. |
-| Draws-With-You | templates/bounce.js | Change the camera targets and the drawing sequence. |
-| Draws-With-You-Vertical | templates/drawsV.js | Reframe the board, replies and pointer together. |
-| Calculus-BC | templates/bc.js | Keep both endpoint tests visible. |
-| AP-Physics, AP-Chemistry, AP-Statistics | templates/ap.js | Edit the subject branch, answer and illustration together. |
-
-[All 47 audio mixes and durations](CUTS.md) · [Director’s guide](skills/theto-ads/references/direction.md) · [Preview stills](previews/)
-
-## Render locally
-
-Use Node 22, npm, Bash and FFmpeg with libx264. Run from the repository root.
+Use Node.js 22, npm and a Chromium-based browser. MP4 export requires FFmpeg with libx264 and AAC. On macOS with Homebrew, use `brew install ffmpeg`. No API keys are needed.
 
 ```sh
-npm install
+git clone https://github.com/jrish11/Theto-Ad-Studio.git
+cd Theto-Ad-Studio
+npm ci
 npx playwright install chromium
-npm run proof
-./export.sh Legacy
-./export.sh Draws-With-You-Vertical audio/Draws-With-You-Vertical.mp3
-./export.sh AP-Physics "/path/to/cleared music.mp3"
+npm start
 ```
 
-Proof samples each template twice a second and saves one representative JPEG per cut. Export writes output/CutName.mp4 at 60 fps. Each run replaces the previous export of that name. The soundtrack is trimmed or padded to picture length. Retime the edit if you swap music. Helvetica Neue with Arial fallback was used on Mac. Check line widths on other systems.
+Open [the local studio](http://127.0.0.1:4173). Leave the terminal running while exporting. If the port is busy, use `PORT=4180 npm start` and open the printed address. Preview and still capture work without FFmpeg.
 
-## Audio and permissions
+### Make your first cut
 
-- mixes/ holds the original ads’ audio extracted as MP3, including dialogue and effects where present. These are finished mixes.
-- audio/Legacy-original.mp3 and audio/Windburn-original.mp3 are the standalone source tracks. Other audio/ files are silent timing guides.
-- Keep these references internal. Obtain permission for music, voices, likenesses and source footage before distribution or paid placement. Repository access grants no third-party licenses.
-- The boards include staged illustrations. Describe them as demos. For a claim about live behavior, record the current product with synthetic notes and a clean session.
+1. Select **Open JSON** and choose [examples/Finals.json](examples/Finals.json) for a physics spot or [examples/Quiz.json](examples/Quiz.json) for a 14-second algebra edit.
+2. Click a text field to see where it appears. Keep lines short. Click any scene thumbnail to inspect it. Use the arrow keys outside the fields to step by one frame.
+3. Choose a mix or a silent guide. Mute only affects playback. A different soundtrack keeps the existing visual timing. Check the duration hint and listen for speech.
+4. Use **Save JSON** before closing the tab. This saves the template, copy, mix and signature setting. Another creator needs the same repo version to reopen your file.
+5. **Export MP4** renders the entire edit into a unique file in `output/`. You can also save the displayed frame as a PNG. Review the result before sharing.
+
+## Pick a template
+
+| Template | Length | Best starting point | Source |
+|---|---:|---|---|
+| After-Hours | 23.60s | A night ride becomes an AP Physics problem and then a daytime replay. Disable JR for a 21.8s version without corner marks or credit. | [Night ride](templates/midnight.js) · [JR](templates/signature.js) |
+| Legacy | 14s | Fast cuts from notes to an algebra quiz | [Beat sequence](templates/legacy.js) |
+| Draws-With-You | 17.48s | The tutor draws a triangle and solves for the hypotenuse | [Landscape](templates/bounce.js) |
+| Draws-With-You-Vertical | 17.48s | Portrait composition for short-form video | [Portrait](templates/drawsV.js) |
+| Calculus-BC | 24.92s | Power series and endpoint tests | [Calculus](templates/bc.js) |
+| AP-Physics | 24.92s | Loop mechanics | [Physics](templates/ap.js) |
+| AP-Chemistry | 24.92s | Buffer reaction | [Chemistry](templates/ap.js) |
+| AP-Statistics | 24.92s | Conditional probability | [Statistics](templates/ap.js) |
+
+These are the eight editable pictures. [The 48-cut library](CUTS.md) also includes audio-only references. Edit the animation source to change the underlying lesson, layout or scene timing. Preview text can vary across operating systems because some legacy templates use system fonts.
+
+## Give an AI editor a brief
+
+> Read skills/theto-ads/SKILL.md and its director’s guide. Make a new [subject] ad for [platform]. Give me three first frames and pick the best one. Build that cut using a single verified teaching example. Use a silent guide unless I name a cleared mix. Show the moment the idea clicks. Check the math, review transitions at phone size, then deliver a private MP4, project JSON and any changed source files.
+
+Give the editor access to a checkout. A private link alone may be inaccessible. See [the director’s notes](skills/theto-ads/references/direction.md) for scene timings and creative references.
+
+## Command line
+
+```sh
+node render.cjs list
+npm run export -- Legacy
+npm run export -- examples/Finals.json
+./export.sh AP-Physics "/path/to/cleared music.mp3"
+npm test
+npm run proof
+```
+
+Use `FFMPEG=/absolute/path/to/ffmpeg npm start` to select a binary. Proof samples all projects at half-second intervals and writes scene JPEGs to `output/proofs/`. Set `STUDIO_EXPORT_TEST=1 npm test` to render an MP4 through the editor’s export endpoint. [Developer guide](studio/DEVELOPMENT.md)
+
+## Audio, footage and permission
+
+- [mixes/](mixes/) contains audio-only edits, including dialogue and effects where present. [audio/](audio/) holds matching silent guides plus the separate Legacy and Windburn originals. The editor uses the mixes or silence. Supply a separate track through the CLI.
+- These are private creative references. Check rights to music, voices, logos and likenesses before distribution or paid placement. Use the JR credit only for work Joel Rishty made. Space Grotesk is bundled under the [SIL Open Font License](assets/fonts/OFL.txt).
+- The boards are staged demonstrations. For live product claims, record the current app using synthetic notes and a clean account. Keep student materials and credentials out of the repository.
